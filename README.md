@@ -7,9 +7,54 @@
 [![Mapbox](https://img.shields.io/badge/Mapbox-GL%20JS%20v3-000000?style=for-the-badge&logo=mapbox&logoColor=white)](https://www.mapbox.com)
 [![Gemini](https://img.shields.io/badge/Google-Gemini%20AI-4285F4?style=for-the-badge&logo=google&logoColor=white)](https://aistudio.google.com)
 
-**GeoGen AI** turns natural-language travel and routing queries into structured, grounded, and actionable trip dossiers with live road geometry across India. It integrates **Mapbox GL JS** for real spatial route geometry and turn-by-turn navigation handoff to Google Maps, **Google Gemini** for intelligent chat assistance and itinerary synthesis, an **NLP aspect review pipeline**, and vector PDF export.
+**GeoGen AI** turns natural-language travel and routing queries into structured, grounded, and actionable trip dossiers with live road geometry across India. It integrates **Mapbox GL JS** for real spatial route geometry and turn-by-turn navigation handoff to Google Maps, **Google Gemini 3.5 Flash Lite** for conversational AI travel assistance, an **Aspect-Based Sentiment Analysis (ABSA) pipeline**, and client-side vector PDF dossier export.
 
-🚀 **Live Public App:** [https://yash-chavan-29.github.io/geogen-ai/](https://yash-chavan-29.github.io/geogen-ai/)
+🚀 **Live Public App:** [https://yash-chavan-29.github.io/geogen-ai/](https://yash-chavan-29.github.io/geogen-ai/)  
+📚 **NLP Judges Preparation Guide:** [docs/NLP_JUDGES_PREPARATION_GUIDE.md](docs/NLP_JUDGES_PREPARATION_GUIDE.md)  
+🎬 **Video Overview Script & Storyboard:** [docs/VIDEO_OVERVIEW_SCRIPT.md](docs/VIDEO_OVERVIEW_SCRIPT.md)  
+
+---
+
+## 📸 Snapshots & Visual Platform Tour
+
+### 1. Direct Source-to-Destination Planning & GPS Auto-Detection
+Natural language prompt hub with real-time GPS geolocation, destination resolution for any Indian city, and duration/budget controls.
+![Prompt Hub](docs/screenshots/01_homepage_prompt_hub.jpg)
+
+### 2. Interactive Mapbox Road Geometry & 1-Click Google Maps Handoff
+Real turn-by-turn spatial polylines, departure leg metrics (e.g. *Narayanpura, Dharwad ➔ Mysuru*), expandable map viewport, and seamless Google Maps GPS navigation.
+![Map and Planner](docs/screenshots/02_map_and_planner.jpg)
+
+### 3. Spatial Platform Architecture & Dark Mode UI
+Clean Orvante-inspired visual art direction with dual dark/light theme, timeline stop cards, and real-time route reordering.
+![Spatial Platform Overview](docs/screenshots/03_spatial_platform_overview.png)
+
+---
+
+## 🎥 Video Overview & Demonstration
+
+A comprehensive 2-to-3 minute video demonstration covering the end-to-end user journey:
+1. **Real-Time GPS Origin**: Automatic detection of your starting point in India (e.g., Dharwad).
+2. **Nationwide Destination Routing**: Instant road geometry resolution for Mysuru, Jaipur, Goa, Manali, Varanasi, and beyond.
+3. **1-Click Google Maps Navigation**: One-tap handoff to the Google Maps app for in-car turn-by-turn directions.
+4. **Aspect-Based Sentiment Analysis**: Real visitor reviews classified into positive, neutral, and negative ratios with bi-directional negation handling.
+5. **AI Travel Concierge**: Powered by Google Gemini 3.5 Flash Lite for multi-turn spatial assistance.
+6. **Publication-Ready PDF Dossier**: Client-side vector PDF generation using `jsPDF`.
+
+👉 **Full Video Script & Timeline:** Read the [Video Overview Storyboard](docs/VIDEO_OVERVIEW_SCRIPT.md) for full scene-by-scene narration.
+
+---
+
+## 🧠 NLP Architecture & Judges Preparation
+
+For evaluators and judges reviewing the Natural Language Processing and Generative AI architecture, refer to our comprehensive guide:
+👉 **[NLP Judges Preparation Guide](docs/NLP_JUDGES_PREPARATION_GUIDE.md)**
+
+### Key NLP Highlights:
+- **Intent Extraction & Gazetteer NER (`backend/app/services/nlp/intent_extractor.py`)**: Sub-millisecond entity extraction with 80+ Indian destination gazetteer and budget scope disambiguation (Total vs. Per-Person).
+- **Aspect-Based Sentiment Analysis (`backend/app/services/nlp/sentiment.py`)**: Domain polarity lexicon with a 2-token negation window and Laplace confidence smoothing.
+- **Grounded Spatial Synthesis (`backend/app/services/gemini/itinerary_generator.py`)**: Pydantic JSON schema constraints preventing LLM hallucination.
+- **Conversational Spatial Concierge (`backend/app/services/assistant/chat_assistant.py` & `frontend/src/services/clientGenerator.ts`)**: Fast ~1.3s response times with Google Gemini 3.5 Flash Lite.
 
 ---
 

@@ -13,6 +13,7 @@ import {
   getPlaceReviewsClient,
   chatWithAssistantClient
 } from './clientGenerator';
+import { generateClientPdfDossier } from './pdfGenerator';
 
 const API_BASE = '/api';
 
@@ -205,54 +206,16 @@ export const api = {
         body: JSON.stringify({ trip, options })
       });
       if (res.ok) {
-        return await res.blob();
+        const contentType = res.headers.get('content-type') || '';
+        if (contentType.includes('application/pdf')) {
+          return await res.blob();
+        }
       }
     } catch (e) {
-      console.warn('Backend PDF failed, generating printable client blob:', e);
+      console.warn('Backend PDF unavailable, generating client vector PDF:', e);
     }
 
-    const htmlContent = `
-      <!DOCTYPE html>
-      <html>
-        <head>
-          <title>${trip.title}</title>
-          <style>
-            body { font-family: system-ui, -apple-system, sans-serif; padding: 40px; color: #1e293b; }
-            h1 { color: #0284c7; }
-            .card { border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
-            .badge { background: #e0f2fe; color: #0369a1; padding: 4px 8px; border-radius: 4px; font-weight: 600; }
-          </style>
-        </head>
-        <body>
-          <h1>GeoGen AI - ${trip.title}</h1>
-          <p><strong>Departure Leg:</strong> ${trip.source_location || 'Current Location'} ➔ ${trip.destination} (${trip.departure_leg?.formatted_distance || ''}, ${trip.departure_leg?.formatted_duration || ''})</p>
-          <p>${trip.overview}</p>
-          <h2>Days & Schedule</h2>
-          ${trip.days
-            .map(
-              (d) => `
-            <div class="card">
-              <h3>Day ${d.day_number}: ${d.title}</h3>
-              ${d.stops
-                .map(
-                  (s) => `
-                <div style="margin-left: 16px; margin-bottom: 12px;">
-                  <span class="badge">${s.arrival_time_label}</span> <strong>${s.place.name}</strong> - ${s.place.category}
-                  <p style="margin: 4px 0; color: #64748b;">${s.ai_reason}</p>
-                </div>
-              `
-                )
-                .join('')}
-            </div>
-          `
-            )
-            .join('')}
-          <h2>Estimated Budget</h2>
-          <p><strong>Total:</strong> ₹${trip.budget_breakdown.total_estimated.toLocaleString('en-IN')}</p>
-        </body>
-      </html>
-    `;
-    return new Blob([htmlContent], { type: 'text/html' });
+    return generateClientPdfDossier(trip, options);
   },
 
   async chatWithAssistant(
